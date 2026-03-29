@@ -1,4 +1,4 @@
-# 🤖 Aria – AI Avatar Assistant
+# 🤖 Persona – AI Avatar Assistant
 
 A full-stack, hackathon-ready AI avatar web app with voice I/O, personality modes, sentiment detection, and animated avatar. Built with React + Node.js/Express + OpenAI/HuggingFace.
 
@@ -93,57 +93,6 @@ cd ../frontend && npm install
 
 ---
 
-### Step 2 — Configure Backend Environment
-
-```bash
-cd backend
-cp .env.example .env
-```
-
-Edit `backend/.env`:
-
-```env
-PORT=5000
-NODE_ENV=development
-FRONTEND_URL=http://localhost:3000
-
-# Choose your AI provider
-AI_PROVIDER=openai          # 'openai' or 'huggingface'
-
-# OpenAI (recommended)
-OPENAI_API_KEY=sk-your-key-here
-OPENAI_MODEL=gpt-3.5-turbo  # or gpt-4, gpt-4o
-
-# HuggingFace (free alternative)
-HUGGINGFACE_API_KEY=hf_your-key-here
-HF_MODEL=mistralai/Mistral-7B-Instruct-v0.1
-```
-
----
-
-### Step 3 — Configure Frontend Environment
-
-```bash
-cd frontend
-cp .env.example .env
-```
-
-Edit `frontend/.env`:
-
-```env
-REACT_APP_API_URL=http://localhost:5000/api
-REACT_APP_AVATAR_NAME=Aria
-
-# TTS: 'browser' (free) or 'elevenlabs' (premium)
-REACT_APP_TTS_PROVIDER=browser
-
-# Optional ElevenLabs
-REACT_APP_ELEVENLABS_API_KEY=your-key-here
-REACT_APP_ELEVENLABS_VOICE_ID=21m00Tcm4TlvDq8ikWAM
-```
-
----
-
 ### Step 4 — Run the App
 
 **Option A — Run separately (recommended for dev):**
@@ -161,62 +110,6 @@ npm run dev
 ```
 
 Open **http://localhost:3000** 🎉
-
----
-
-## 🔌 API Reference
-
-### `POST /api/chat`
-
-Send a user message and receive an AI response.
-
-**Request body:**
-```json
-{
-  "message": "What is quantum computing?",
-  "personality": "friendly",
-  "history": [
-    { "role": "user", "content": "Hello" },
-    { "role": "assistant", "content": "Hi! How can I help?" }
-  ]
-}
-```
-
-**Response:**
-```json
-{
-  "response": "Quantum computing is...",
-  "sentiment": "neutral",
-  "personality": "friendly",
-  "responseTime": 842,
-  "timestamp": "2024-01-15T10:30:00.000Z"
-}
-```
-
-**Error response:**
-```json
-{
-  "error": "AI service temporarily unavailable.",
-  "fallback": "I'm having trouble connecting to my brain right now. Please try again!"
-}
-```
-
----
-
-### `GET /api/personalities`
-
-Get available personality modes.
-
-**Response:**
-```json
-{
-  "personalities": [
-    { "id": "friendly", "label": "Friendly Assistant", "emoji": "😊" },
-    { "id": "professional", "label": "Professional Mentor", "emoji": "💼" },
-    { "id": "genz", "label": "Gen-Z Mode", "emoji": "🔥" }
-  ]
-}
-```
 
 ---
 
@@ -264,28 +157,3 @@ For voice input to work:
 
 ---
 
-## 🔧 Customization Tips
-
-| What | Where | How |
-|---|---|---|
-| Avatar emoji | `Avatar.js` | Change `SENTIMENT_EXPRESSIONS` |
-| Personality prompts | `aiService.js` | Edit `PERSONALITY_PROMPTS` |
-| Context window size | `aiService.js` | Change `MAX_CONTEXT_MESSAGES` |
-| Voice speed/pitch | `speech.js` | Edit `utterance.rate` / `utterance.pitch` |
-| Accent colors | `App.js` | Edit `ACCENT_COLORS` |
-| Welcome messages | `App.js` | Edit `WELCOME_MESSAGES` |
-
----
-
-## 🏆 Hackathon Tips
-
-1. **Demo flow:** Switch personality modes live — the personality change is instant and dramatic
-2. **Voice wow factor:** Use the mic button for voice input during demo — very impressive
-3. **Sentiment display:** Click a message during demo to show the metadata panel
-4. **Swap to GPT-4:** Change `OPENAI_MODEL=gpt-4` for better responses if budget allows
-
----
-
-## 📄 License
-
-MIT — free to use, modify, and distribute.
